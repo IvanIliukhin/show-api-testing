@@ -1,0 +1,150 @@
+# Пример конфигурации для произвольного API
+# Этот файл показывает, как настроить тестирование вашего API
+
+name: "Custom E-commerce API"
+base_url: "https://api.myshop.com"
+version: "v2"
+timeout: 15  # увеличенный timeout для медленных API
+max_response_time: 3.0  # ожидаем быстрый ответ
+
+# Настройка аутентификации
+# Токен будет взят из переменной окружения API_TOKEN
+authentication:
+  type: bearer
+  token: "${API_TOKEN}"
+  header_name: "Authorization"
+  token_prefix: "Bearer"
+
+# Глобальные заголовки для всех запросов
+headers:
+  Content-Type: "application/json"
+  X-Client-Version: "1.0"
+
+# Описание эндпоинтов для тестирования
+endpoints:
+  # Эндпоинт для работы с товарами
+  - name: "products"
+    path: "/v2/products"
+    methods:
+      # Получение списка товаров
+      - type: GET
+        description: "Get all products"
+        expected_status: 200
+        query_params:
+          - name: "page"
+            type: "integer"
+            required: false
+          - name: "limit"
+            type: "integer"
+            required: false
+            min_value: 1
+            max_value: 100
+
+      # Создание нового товара
+      - type: POST
+        description: "Create a new product"
+        expected_status: 201
+        required_fields:
+          - name: "name"
+            type: "string"
+            min_length: 3
+            max_length: 200
+
+          - name: "price"
+            type: "integer"
+            min_value: 1
+            max_value: 1000000
+
+          - name: "category"
+            type: "string"
+            enum: ["electronics", "clothing", "food", "other"]
+
+          - name: "in_stock"
+            type: "boolean"
+
+        optional_fields:
+          - name: "description"
+            type: "string"
+            max_length: 1000
+
+          - name: "image_url"
+            type: "string"
+
+      # Обновление товара
+      - type: PUT
+        path: "/{id}"
+        description: "Update product by ID"
+        expected_status: 200
+        required_fields:
+          - name: "name"
+            type: "string"
+            min_length: 3
+            max_length: 200
+
+          - name: "price"
+            type: "integer"
+            min_value: 1
+
+      # Удаление товара
+      - type: DELETE
+        path: "/{id}"
+        description: "Delete product by ID"
+        expected_status: 204
+
+  # Эндпоинт для работы с заказами
+  - name: "orders"
+    path: "/v2/orders"
+    methods:
+      - type: GET
+        description: "Get user orders"
+        expected_status: 200
+
+      - type: POST
+        description: "Create new order"
+        expected_status: 201
+        required_fields:
+          - name: "product_id"
+            type: "integer"
+            min_value: 1
+
+          - name: "quantity"
+            type: "integer"
+            min_value: 1
+            max_value: 100
+
+          - name: "customer_email"
+            type: "string"
+            min_length: 5
+            max_length: 100
+
+  # Эндпоинт для работы с пользователями
+  - name: "users"
+    path: "/v2/users"
+    methods:
+      - type: POST
+        description: "Register new user"
+        expected_status: 201
+        required_fields:
+          - name: "email"
+            type: "string"
+            min_length: 5
+            max_length: 100
+
+          - name: "password"
+            type: "string"
+            min_length: 8
+            max_length: 50
+
+          - name: "name"
+            type: "string"
+            min_length: 2
+            max_length: 100
+
+        optional_fields:
+          - name: "phone"
+            type: "string"
+
+          - name: "age"
+            type: "integer"
+            min_value: 18
+            max_value: 120

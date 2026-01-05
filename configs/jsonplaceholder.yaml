@@ -1,0 +1,99 @@
+# JSONPlaceholder API Configuration
+# Example configuration for testing JSONPlaceholder fake REST API
+
+name: "JSONPlaceholder API"
+base_url: "https://jsonplaceholder.typicode.com"
+version: "v1"
+timeout: 10
+max_response_time: 5.0
+
+# Authentication (none for JSONPlaceholder)
+authentication:
+  type: none
+
+# Global headers
+headers:
+  Content-Type: "application/json; charset=UTF-8"
+
+# API Endpoints
+endpoints:
+  - name: "posts"
+    path: "/posts"
+    methods:
+      # GET all posts
+      - type: GET
+        description: "Get all posts"
+        expected_status: 200
+
+      # POST create new post
+      - type: POST
+        description: "Create a new post"
+        expected_status: 201
+        required_fields:
+          - name: "title"
+            type: "string"
+            min_length: 1
+            max_length: 255
+
+          - name: "body"
+            type: "string"
+            min_length: 1
+            max_length: 5000
+
+          - name: "userId"
+            type: "integer"
+            min_value: 1
+            max_value: 999999
+
+      # PUT update post
+      - type: PUT
+        path: "/1"
+        description: "Update a post"
+        expected_status: 200
+        required_fields:
+          - name: "id"
+            type: "integer"
+            min_value: 1
+
+          - name: "title"
+            type: "string"
+            min_length: 1
+            max_length: 255
+
+          - name: "body"
+            type: "string"
+            min_length: 1
+            max_length: 5000
+
+          - name: "userId"
+            type: "integer"
+            min_value: 1
+
+      # DELETE post
+      - type: DELETE
+        path: "/1"
+        description: "Delete a post"
+        expected_status: 200
+
+  - name: "users"
+    path: "/users"
+    methods:
+      - type: GET
+        description: "Get all users"
+        expected_status: 200
+
+      - type: GET
+        path: "/1"
+        description: "Get specific user"
+        expected_status: 200
+
+  - name: "comments"
+    path: "/comments"
+    methods:
+      - type: GET
+        description: "Get all comments"
+        expected_status: 200
+        query_params:
+          - name: "postId"
+            type: "integer"
+            required: false

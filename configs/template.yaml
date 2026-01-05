@@ -1,0 +1,92 @@
+# API Configuration Template
+# Copy this file and customize for your API
+
+name: "Your API Name"
+base_url: "https://api.example.com"  # Your API base URL
+version: "v1"
+timeout: 10  # Request timeout in seconds
+max_response_time: 5.0  # Maximum acceptable response time
+
+# Authentication configuration
+authentication:
+  type: none  # Options: none, bearer, basic, api_key
+
+  # For Bearer token authentication:
+  # type: bearer
+  # token: "${API_TOKEN}"  # Use environment variable
+  # header_name: "Authorization"
+  # token_prefix: "Bearer"
+
+  # For Basic authentication:
+  # type: basic
+  # username: "${API_USERNAME}"
+  # password: "${API_PASSWORD}"
+
+  # For API Key authentication:
+  # type: api_key
+  # api_key: "${API_KEY}"
+  # header_name: "X-API-Key"
+
+# Global headers (applied to all requests)
+headers:
+  Content-Type: "application/json"
+  # Add more headers as needed
+
+# API Endpoints
+endpoints:
+  - name: "example_endpoint"
+    path: "/api/v1/resource"
+    methods:
+      # GET method
+      - type: GET
+        description: "Get all resources"
+        expected_status: 200
+        query_params:
+          - name: "page"
+            type: "integer"
+            required: false
+          - name: "limit"
+            type: "integer"
+            required: false
+
+      # POST method
+      - type: POST
+        description: "Create a new resource"
+        expected_status: 201
+        required_fields:
+          - name: "name"
+            type: "string"
+            min_length: 1
+            max_length: 100
+
+          - name: "description"
+            type: "string"
+            min_length: 0
+            max_length: 500
+
+          - name: "active"
+            type: "boolean"
+
+        optional_fields:
+          - name: "metadata"
+            type: "object"
+
+      # PUT method
+      - type: PUT
+        path: "/{id}"
+        description: "Update a resource"
+        expected_status: 200
+        required_fields:
+          - name: "id"
+            type: "integer"
+            min_value: 1
+
+          - name: "name"
+            type: "string"
+            min_length: 1
+
+      # DELETE method
+      - type: DELETE
+        path: "/{id}"
+        description: "Delete a resource"
+        expected_status: 200

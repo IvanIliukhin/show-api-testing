@@ -1,0 +1,13 @@
+# Universal API Testing Framework - Dependencies
+
+# HTTP library
+requests>=2.31.0
+
+# YAML configuration parser
+PyYAML>=6.0
+
+# Fake data generator for realistic tests
+Faker>=20.0.0
+
+# Testing framework (optional, for extending tests)
+pytest>=8.0.0
